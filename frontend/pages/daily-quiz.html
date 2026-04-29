@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Quiz - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/daily-quiz.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="lesson.html">Lessons</a>
+                <a href="notes.html">Notes</a>
+                <a href="ebooks.html">E-Books</a>
+                <a href="dictionary.html">Dictionary</a>
+                <a href="daily-quiz.html" class="active">Daily Quiz</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="daily-quiz-container">
+        <section class="quiz-hero">
+            <div>
+                <h1>🎯 Daily Quiz</h1>
+                <p>Attempt today’s quiz to build your streak and reach weekly goals.</p>
+            </div>
+            <div class="streak-card">
+                <div class="streak-value"><span id="quizStreakValue">0</span>🔥</div>
+                <div class="streak-label">Quiz Streak</div>
+                <div class="weekly-goal" id="weeklyGoalText">Weekly goal: 0/5</div>
+            </div>
+        </section>
+
+        <section class="quiz-card">
+            <div class="quiz-card-header">
+                <h2>Today’s Questions</h2>
+                <span class="quiz-date" id="quizDate">—</span>
+            </div>
+
+            <div id="quizStatus" class="quiz-status">Loading quiz…</div>
+
+            <div id="quizQuestions" class="quiz-questions" aria-live="polite"></div>
+
+            <div class="quiz-actions">
+                <button id="submitQuizBtn" class="btn-primary" disabled>
+                    Submit Quiz <i class="fas fa-paper-plane"></i>
+                </button>
+                <a href="dashboard.html" class="btn-secondary">
+                    Back to Dashboard <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Learnified</h3>
+                <p>Making education fun and accessible for every village student in India.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Learnified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/dailyQuiz.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
+

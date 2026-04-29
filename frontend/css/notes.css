@@ -1,0 +1,134 @@
+.notes-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 90px 1.5rem 2rem;
+}
+
+.notes-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.notes-hero h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+.notes-hero p {
+    color: var(--text-light);
+}
+
+.notes-badge {
+    min-width: 180px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid #eceef5;
+    border-radius: 14px;
+    padding: 0.8rem 1rem;
+    box-shadow: var(--shadow);
+}
+
+.notes-badge strong {
+    display: block;
+    font-size: 1.6rem;
+}
+
+.notes-badge span {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.notes-editor-card,
+.notes-list-card {
+    background: var(--white);
+    border: 1px solid #eceef5;
+    border-radius: 18px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.notes-editor-card {
+    margin-bottom: 1rem;
+}
+
+.notes-editor-card textarea {
+    width: 100%;
+    margin-top: 0.5rem;
+    resize: vertical;
+    min-height: 130px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.notes-editor-actions {
+    margin-top: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.notes-muted {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.notes-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+}
+
+.notes-search {
+    border: 1px solid #d5d9e6;
+    border-radius: 999px;
+    padding: 0.55rem 0.9rem;
+    min-width: 220px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.notes-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 0.8rem;
+}
+
+.note-item {
+    border: 1px solid #eceef5;
+    border-radius: 14px;
+    padding: 0.85rem;
+    background: #fafafa;
+}
+
+.note-item p {
+    color: #111111;
+    margin-bottom: 0.5rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.note-item small {
+    color: var(--text-light);
+}
+
+.no-notes {
+    color: var(--text-light);
+    padding: 0.5rem 0;
+}
+
+@media (max-width: 768px) {
+    .notes-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+

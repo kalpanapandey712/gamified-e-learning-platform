@@ -1,0 +1,779 @@
+/* Games Page Specific Styles */
+.ebooks-navbar {
+    border-bottom: 1px solid #f2e7ee;
+    box-shadow: 0 8px 24px rgba(20, 20, 43, 0.08);
+}
+
+.games-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6.5rem 1.5rem 2rem;
+}
+
+.games-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.games-header h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #1d2433;
+    margin-bottom: 0.6rem;
+}
+
+.games-header p {
+    max-width: 700px;
+    color: #5c667a;
+    font-size: 1rem;
+}
+
+.games-meta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.games-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #ffffff;
+    border: 1px solid #f0dbe5;
+    color: #425067;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.score-display {
+    margin-top: 1rem;
+}
+
+.score-card {
+    background: #ffffff;
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    color: #425067;
+    font-weight: 600;
+    border: 1px solid #ecedf3;
+    box-shadow: 0 10px 24px rgba(19, 26, 64, 0.08);
+}
+
+.score-card i {
+    margin-right: 0.5rem;
+}
+
+/* Game Categories */
+.game-categories {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.category-btn {
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #d9deec;
+    background: #ffffff;
+    color: #425067;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #ff6b9d;
+    color: #ffffff;
+    border-color: #ff6b9d;
+}
+
+/* Games Grid */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.game-card {
+    background: #ffffff;
+    border: 1px solid #ecedf3;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 24px rgba(19, 26, 64, 0.08);
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(19, 26, 64, 0.14);
+    border-color: #d8deed;
+}
+
+.game-card-inner {
+    padding: 2rem;
+    text-align: center;
+}
+
+.game-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.game-card-inner h3 {
+    margin-bottom: 0.5rem;
+    color: #1f2b3f;
+}
+
+.game-card-inner p {
+    color: #667085;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.game-stats span {
+    font-size: 0.9rem;
+    color: #4f6388;
+}
+
+.game-stats i {
+    margin-right: 0.25rem;
+}
+
+.btn-play-game {
+    padding: 0.75rem 2rem;
+    background: #ff6b9d;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-play-game:hover {
+    transform: translateY(-1px);
+    background: #ef5b8e;
+}
+
+/* Game Modal */
+.game-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    animation: fadeIn 0.3s ease;
+}
+
+.game-modal-content {
+    background: #ffffff;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 18px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.game-modal-header {
+    padding: 1rem 1.5rem;
+    background: #ff6b9d;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 18px 18px 0 0;
+}
+
+.game-modal-header h2 {
+    margin: 0;
+}
+
+.close-modal {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    transform: scale(1.1);
+}
+
+.game-modal-body {
+    padding: 2rem;
+    background: #fff7fb;
+}
+
+/* Shared realtime feedback box for games */
+.game-feedback {
+    margin: 0 2rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+    color: #1f2937;
+    padding: 0.8rem 0.95rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    animation: feedbackFadeIn 0.24s ease;
+}
+
+.game-feedback.correct {
+    border-color: #9dd8ba;
+    background: #e9fff3;
+    color: #176847;
+}
+
+.game-feedback.wrong {
+    border-color: #f0b0b0;
+    background: #fff1f1;
+    color: #8b2f2f;
+}
+
+@keyframes feedbackFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Grammar Improvement Game */
+.grammar-game-container {
+    background: #ffffff;
+    border: 1px solid #eceef5;
+    border-radius: 16px;
+    padding: 1rem;
+}
+
+.grammar-header-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.grammar-level-pill,
+.grammar-timer-pill,
+.grammar-score-pill {
+    background: #f6f8fd;
+    border: 1px solid #e3e8f2;
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+    color: #2f3a52;
+    font-weight: 600;
+    text-align: center;
+}
+
+.grammar-progress-wrap {
+    margin-bottom: 1rem;
+}
+
+.grammar-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #4f5f7c;
+    margin-bottom: 0.4rem;
+}
+
+.grammar-progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #e9edf6;
+    overflow: hidden;
+}
+
+.grammar-progress-bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #111111, #444444);
+    transition: width 0.25s ease;
+}
+
+.grammar-content {
+    background: #fbfcff;
+    border: 1px solid #edf1f8;
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.grammar-question-type {
+    display: inline-block;
+    background: #eef2fb;
+    color: #2f3a52;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 0.8rem;
+}
+
+.grammar-question-title {
+    margin-bottom: 1rem;
+    color: #1f293d;
+}
+
+.grammar-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+}
+
+.grammar-option-btn {
+    border: 1px solid #dbe3f2;
+    background: #ffffff;
+    color: #2f3a52;
+    border-radius: 10px;
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.grammar-option-btn:hover {
+    border-color: #8799bd;
+}
+
+.grammar-option-btn.selected {
+    border-color: #111111;
+    background: #f3f3f3;
+}
+
+.grammar-option-btn.correct {
+    border-color: #128a5d;
+    background: #e7fff5;
+}
+
+.grammar-option-btn.wrong {
+    border-color: #c73333;
+    background: #fff0f0;
+}
+
+.grammar-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.grammar-feedback {
+    margin-top: 0.9rem;
+    border-radius: 10px;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.92rem;
+    display: none;
+}
+
+.grammar-feedback.correct,
+.grammar-feedback.incorrect {
+    display: block;
+}
+
+.grammar-feedback.correct {
+    background: #e9fff3;
+    border: 1px solid #9dd8ba;
+    color: #176847;
+}
+
+.grammar-feedback.incorrect {
+    background: #fff1f1;
+    border: 1px solid #f0b0b0;
+    color: #8b2f2f;
+}
+
+.grammar-loading,
+.grammar-timeup,
+.grammar-level-complete {
+    text-align: center;
+    color: #37445f;
+    padding: 1.1rem 0.2rem;
+}
+
+@media (max-width: 768px) {
+    .grammar-header-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Math Game Styles */
+.math-game-container {
+    text-align: center;
+}
+
+.math-question {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 2rem 0;
+    color: var(--text-dark);
+}
+
+.math-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.math-option {
+    padding: 1rem;
+    background: #ffffff;
+    border: 1px solid #e4d8f5;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.math-option:hover {
+    background: var(--soft-pink);
+    transform: scale(1.02);
+}
+
+.math-option.correct {
+    background: #00b894;
+    color: var(--white);
+    animation: correctAnswer 0.5s ease;
+}
+
+.math-option.wrong {
+    background: #d63031;
+    color: var(--white);
+    animation: wrongAnswer 0.5s ease;
+}
+
+@keyframes correctAnswer {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes wrongAnswer {
+    0%, 100% { transform: translateX(0); }
+    25%, 75% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+}
+
+.math-timer {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-pink);
+    margin-bottom: 1rem;
+}
+
+.math-score {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Word Game Styles */
+.word-game-container {
+    text-align: center;
+}
+
+.target-word {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 2rem 0;
+    letter-spacing: 10px;
+    color: var(--primary-pink);
+}
+
+.letters-container {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.letter-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--white);
+    border: 2px solid var(--primary-pink);
+    border-radius: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.letter-btn:hover {
+    background: var(--primary-pink);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+.letter-btn.used {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.word-input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    text-align: center;
+    border: 1px solid #d9deec;
+    border-radius: 12px;
+    margin: 1rem 0;
+}
+
+.word-input.correct {
+    border-color: #2f9e72;
+    background: #f0fff7;
+}
+
+.word-input.wrong {
+    border-color: #d9534f;
+    background: #fff5f5;
+}
+
+/* Memory Game Styles */
+.memory-game-container {
+    text-align: center;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, #ffd9e8, #ffc7dd);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: rotateY(0deg);
+}
+
+.memory-card.flipped {
+    background: #ffffff;
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+    opacity: 0.5;
+    cursor: default;
+    transform: scale(0.95);
+}
+
+/* Puzzle Game Styles */
+.puzzle-game-container {
+    text-align: center;
+}
+
+.puzzle-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.puzzle-image {
+    background: #fff3f8;
+    border: 1px solid #f2d3e1;
+    padding: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.puzzle-image:hover {
+    transform: scale(1.05);
+}
+
+.puzzle-image img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.puzzle-answer {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    text-align: center;
+    border: 1px solid #d9deec;
+    border-radius: 12px;
+    margin: 1rem 0;
+}
+
+/* Leaderboard Section */
+.leaderboard-section {
+    margin-top: 3rem;
+    background: #ffffff;
+    border: 1px solid #ecedf3;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 10px 24px rgba(19, 26, 64, 0.08);
+}
+
+.btn-submit-word,
+.btn-submit-answer {
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+    background: #ff6b9d;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.btn-submit-word:hover,
+.btn-submit-answer:hover {
+    background: #ef5b8e;
+}
+
+.memory-game-topbar,
+.spelling-topbar {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+
+.memory-pill {
+    background: #ffffff;
+    border: 1px solid #e2e6f2;
+    border-radius: 999px;
+    padding: 0.4rem 0.8rem;
+    color: #4f6388;
+}
+
+.spelling-card {
+    background: #ffffff;
+    border: 1px solid #ecedf3;
+    border-radius: 16px;
+    padding: 1.2rem;
+    box-shadow: 0 8px 20px rgba(19, 26, 64, 0.08);
+}
+
+.spelling-label {
+    color: #667085;
+    font-size: 0.9rem;
+}
+
+#jumbledWord {
+    font-size: 2rem;
+    letter-spacing: 8px;
+    margin: 0.65rem 0;
+    color: #1f2b3f;
+}
+
+.spelling-hint {
+    margin-bottom: 0.9rem;
+    color: #4f6388;
+}
+
+.leaderboard-section h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.leaderboard-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--soft-pink);
+}
+
+.leaderboard-rank {
+    font-size: 1.2rem;
+    font-weight: 700;
+    width: 50px;
+    color: var(--primary-pink);
+}
+
+.leaderboard-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.leaderboard-score {
+    font-weight: 700;
+    color: var(--primary-pink);
+}
+
+.leaderboard-item.top-1 {
+    background: linear-gradient(135deg, #ffd70020, #ffed4e20);
+}
+
+.leaderboard-item.top-2 {
+    background: linear-gradient(135deg, #c0c0c020, #e0e0e020);
+}
+
+.leaderboard-item.top-3 {
+    background: linear-gradient(135deg, #cd7f3220, #f0a45a20);
+}
+
+@media (max-width: 768px) {
+    .games-container {
+        padding-top: 5.8rem;
+    }
+
+    .games-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .games-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+}

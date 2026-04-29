@@ -1,0 +1,249 @@
+.admin-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+    background: transparent;
+}
+
+.admin-sidebar {
+    background: rgba(255, 252, 248, 0.92);
+    border-right: 1px solid rgba(217, 138, 123, 0.22);
+    box-shadow: var(--shadow);
+    padding: 1.2rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.admin-nav-btn {
+    border: none;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-dark);
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(93, 72, 63, 0.08);
+}
+
+.admin-nav-btn.active,
+.admin-nav-btn:hover {
+    background: var(--gradient);
+    color: var(--white);
+}
+
+.admin-content {
+    padding: 1.5rem;
+}
+
+.welcome-banner {
+    background: var(--gradient);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.welcome-text h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-text span {
+    text-decoration: underline;
+}
+
+.admin-section {
+    display: none;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.stat-box {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.panel-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.muted {
+    color: var(--text-light);
+}
+
+.admin-form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    border: 2px solid var(--soft-pink);
+    border-radius: 12px;
+    padding: 0.7rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.8rem;
+}
+
+.material-card,
+.student-card,
+.leaderboard-item {
+    background: var(--soft-pink);
+    border-radius: 12px;
+    padding: 0.8rem;
+}
+
+.students-list {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.student-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+}
+
+.progress-wrap {
+    background: rgba(0,0,0,0.1);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress-value {
+    height: 100%;
+    background: var(--gradient);
+}
+
+.leaderboard-list {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.8rem;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.streak-risk-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+}
+
+.streak-risk-controls input {
+    width: 120px;
+    border: 2px solid var(--soft-pink);
+    border-radius: 10px;
+    padding: 0.45rem 0.6rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.streak-risk-list {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.7rem;
+}
+
+.streak-risk-item {
+    background: #fff7fb;
+    border: 1px solid #f2d3e1;
+    border-radius: 12px;
+    padding: 0.75rem;
+}
+
+.risk-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.risk-score {
+    background: #ffe6ec;
+    color: #8a2c42;
+    border: 1px solid #f4b6c5;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+    .admin-sidebar {
+        position: static;
+        height: auto;
+    }
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Learnified - Learn with Fun!</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/home-slider.css">
+    <link rel="stylesheet" href="css/home-theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Home</a>
+                <a href="pages/dashboard.html">Dashboard</a>
+                <a href="pages/games.html">Games</a>
+                <a href="pages/lesson.html">Lessons</a>
+                <a href="pages/notes.html">Notes</a>
+                <a href="pages/ebooks.html">E-Books</a>
+                <a href="pages/dictionary.html">Dictionary</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <a href="pages/login.html" class="btn-login">Login</a>
+                <a href="pages/signup.html" class="btn-signup">Sign Up</a>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero hero-carousel" id="homeHero">
+        <div class="hero-carousel__slides" aria-live="polite">
+            <article class="hero-slide is-active" data-slide-index="0">
+                <img
+                    class="hero-slide__img"
+                    src="https://www.bain.com/contentassets/abc6db2a2d8b441f95772b2fa70292e1/india-rural-economy-16-9.jpg"
+                    alt="Rural education"
+                />
+                <div class="hero-slide__overlay"></div>
+                <div class="hero-slide__content">
+                    <h1>Empowering Rural Education</h1>
+                    <p>Learn. Grow. Transform your future.</p>
+                    <a href="pages/signup.html" class="hero-carousel__cta">
+                        Start Learning <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+
+            <article class="hero-slide" data-slide-index="1">
+                <img
+                    class="hero-slide__img"
+                    src="https://csrbox.org/news/1635485860Cover.jpg"
+                    alt="Education for every village"
+                />
+                <div class="hero-slide__overlay"></div>
+                <div class="hero-slide__content">
+                    <h1>Education for Every Village</h1>
+                    <p>Breaking barriers with digital learning.</p>
+                    <a href="pages/signup.html" class="hero-carousel__cta">
+                        Start Learning <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+
+            <article class="hero-slide" data-slide-index="2">
+                <img
+                    class="hero-slide__img"
+                    src="https://www.orfonline.org/public/uploads/posts/image/India-Rural-Youth.jpg"
+                    alt="Future starts here"
+                />
+                <div class="hero-slide__overlay"></div>
+                <div class="hero-slide__content">
+                    <h1>Future Starts Here</h1>
+                    <p>Build skills for tomorrow.</p>
+                    <a href="pages/signup.html" class="hero-carousel__cta">
+                        Start Learning <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <button class="hero-carousel__arrow hero-carousel__arrow--prev" type="button" aria-label="Previous slide">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button class="hero-carousel__arrow hero-carousel__arrow--next" type="button" aria-label="Next slide">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+
+        <div class="hero-carousel__dots" role="tablist" aria-label="Slide navigation">
+            <button class="hero-carousel__dot is-active" type="button" aria-label="Go to slide 1" aria-selected="true"></button>
+            <button class="hero-carousel__dot" type="button" aria-label="Go to slide 2" aria-selected="false"></button>
+            <button class="hero-carousel__dot" type="button" aria-label="Go to slide 3" aria-selected="false"></button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose <span>Learnified?</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>Fun Games</h3>
+                <p>Learn through exciting games in Math, English, and Hindi</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Free E-Books</h3>
+                <p>Access hundreds of educational books for free</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3>Multilingual</h3>
+                <p>Learn in English or Hindi - your choice!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Rewards & Badges</h3>
+                <p>Earn points, badges, and level up your skills</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Preview -->
+    <section class="games-preview">
+        <h2 class="section-title">Popular <span>Games</span></h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <img src="https://mrswebber.weebly.com/uploads/4/6/8/2/4682342/1737092_orig.jpg" alt="Math Game" onerror="this.src='https://via.placeholder.com/300x200?text=Math+Game'">
+                <div class="game-info">
+                    <h3>Math Challenge</h3>
+                    <p>Solve quick math problems and earn points!</p>
+                    <a href="pages/games.html" class="btn-play">Play Now</a>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLfyQOv53kwN1ra2Wy8VDRfo9_g8YeytCgTw&s" alt="Word Game" onerror="this.src='https://via.placeholder.com/300x200?text=Word+Game'">
+                <div class="game-info">
+                    <h3>Word Builder</h3>
+                    <p>Build English words and improve vocabulary</p>
+                    <a href="pages/games.html" class="btn-play">Play Now</a>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://img.freepik.com/free-vector/hindi-font-letters-open-book-hindi-diwas-day-celebration_1017-54685.jpg?semt=ais_hybrid&w=740&q=80" alt="Hindi Game" onerror="this.src='https://via.placeholder.com/300x200?text=Hindi+Game'">
+                <div class="game-info">
+                    <h3>Hindi Shabd</h3>
+                    <p>Learn Hindi words and their meanings</p>
+                    <a href="pages/games.html" class="btn-play">Play Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Learnified</h3>
+                <p>Making education fun and accessible for every village student in India.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="pages/games.html">Games</a>
+                <a href="pages/lesson.html">Lessons</a>
+                <a href="pages/notes.html">Notes</a>
+                <a href="pages/ebooks.html">E-Books</a>
+                <a href="pages/dictionary.html">Dictionary</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Learnified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- api.js must load before chatbot.js (Ask Teacher uses API.chatbot.ask) -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/homeSlider.js"></script>
+</body>
+</html>

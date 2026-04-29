@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-user-graduate"></i>
+                <h2>Welcome Back!</h2>
+                <p>Login to continue your learning journey</p>
+            </div>
+            <div class="role-switch">
+                <a href="login.html" class="role-pill active"><i class="fas fa-user-graduate"></i> Student</a>
+                <a href="admin-login.html" class="role-pill"><i class="fas fa-user-shield"></i> Admin</a>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        Email Address
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe"> Remember Me
+                    </label>
+                    <a href="#" id="forgotPasswordLink" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-auth">Login <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+
+            <div class="otp-auth-card">
+                <h3><i class="fas fa-mobile-alt"></i> Login With Phone OTP</h3>
+                <p class="otp-subtitle">Use your mobile number to sign in quickly and securely.</p>
+                <div class="otp-form">
+                    <label for="phoneNumber">Phone Number (+91 format)</label>
+                    <input type="tel" id="phoneNumber" placeholder="+919876543210" autocomplete="tel">
+
+                    <button type="button" id="sendOtpBtn" class="otp-btn-primary">
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-label">Send OTP</span>
+                    </button>
+
+                    <label for="otpCode">Enter OTP</label>
+                    <input type="text" id="otpCode" placeholder="6-digit OTP" maxlength="6" disabled>
+
+                    <button type="button" id="verifyOtpBtn" class="otp-btn-secondary" disabled>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-label">Verify OTP</span>
+                    </button>
+                </div>
+                <p id="otpStatus" class="otp-status" aria-live="polite"></p>
+                <div id="recaptcha-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script type="module" src="../js/phoneAuth.js"></script>
+</body>
+</html>

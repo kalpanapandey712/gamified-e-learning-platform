@@ -1,0 +1,92 @@
+/* Homepage theme + alignment improvements (black/white + colorful cards) */
+
+/* Keep homepage background clean */
+body {
+    background: #ffffff;
+}
+
+/* Navbar: clean white */
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Logo: professional blue */
+.logo {
+    color: #2563EB;
+}
+
+.logo span {
+    -webkit-text-fill-color: initial;
+    background: none;
+    color: #2563EB;
+}
+
+.logo i {
+    color: #2563EB;
+}
+
+/* Sections alignment: consistent padding */
+.features,
+.games-preview {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* Cards: pastel gradients + hover lift (homepage only) */
+.features .feature-card,
+.games-preview .game-card,
+.stat-card {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.10);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.features .feature-card:hover,
+.games-preview .game-card:hover,
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.16);
+}
+
+/* Give each feature card a soft, attractive background */
+.features .feature-card:nth-child(1) { background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%); }
+.features .feature-card:nth-child(2) { background: linear-gradient(135deg, #DCFCE7 0%, #F0FDF4 100%); }
+.features .feature-card:nth-child(3) { background: linear-gradient(135deg, #FEF9C3 0%, #FFFBEB 100%); }
+.features .feature-card:nth-child(4) { background: linear-gradient(135deg, #FCE7F3 0%, #FFF1F2 100%); }
+
+/* Games cards pastel */
+.games-preview .game-card:nth-child(1) { background: linear-gradient(135deg, #EDE9FE 0%, #F5F3FF 100%); }
+.games-preview .game-card:nth-child(2) { background: linear-gradient(135deg, #FFE4E6 0%, #FFF1F2 100%); }
+.games-preview .game-card:nth-child(3) { background: linear-gradient(135deg, #E0E7FF 0%, #EEF2FF 100%); }
+
+/* Improve readability for card text on lighter gradients */
+.features .feature-card,
+.games-preview .game-card,
+.stat-card {
+    color: #111111;
+}
+
+.features .feature-card p,
+.games-preview .game-card p,
+.stat-card p {
+    color: #4B5563;
+    font-weight: 600;
+}
+
+/* Make section titles monochrome (no gradient text) */
+.section-title span,
+.highlight {
+    -webkit-text-fill-color: initial;
+    background: none;
+    color: #111111;
+}
+
+/* Small screen spacing */
+@media (max-width: 768px) {
+    .features,
+    .games-preview {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+

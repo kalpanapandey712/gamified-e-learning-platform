@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Books - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ebooks.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar ebooks-navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="lesson.html">Lessons</a>
+                <a href="notes.html">Notes</a>
+                <a href="ebooks.html" class="active">E-Books</a>
+                <a href="dictionary.html">Dictionary</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="ebooks-container">
+        <section class="ebooks-hero">
+            <div class="ebooks-header">
+                <h1>Discover Free Educational E-Books</h1>
+                <p>Browse real books from an online library, read online, and download PDFs when available. Admin uploaded files appear under Materials.</p>
+            </div>
+            <div class="ebooks-meta">
+                <span class="ebooks-badge"><i class="fas fa-book-open"></i> Student Friendly</span>
+                <span class="ebooks-badge"><i class="fas fa-eye"></i> View Only</span>
+                <span class="ebooks-badge" id="gradeBadge"><i class="fas fa-user-graduate"></i> Class: All</span>
+            </div>
+        </section>
+
+        <section class="ebooks-tabs" aria-label="Switch between ebooks and materials">
+            <button class="tab-btn active" data-tab="ebooksTab"><i class="fas fa-book"></i> E-Books</button>
+            <button class="tab-btn" data-tab="materialsTab"><i class="fas fa-file-upload"></i> Materials</button>
+        </section>
+
+        <section id="ebooksTab" class="tab-panel active">
+            <section class="ebooks-search" aria-label="Search and filter books">
+            <label for="searchBooks" class="search-group">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" id="searchBooks" placeholder="Search by title or description..." class="search-input">
+            </label>
+            <label for="subjectFilter" class="filter-group">
+                <i class="fas fa-filter" aria-hidden="true"></i>
+                <select id="subjectFilter" class="filter-select">
+                    <option value="all">All Subjects</option>
+                    <option value="english">English</option>
+                    <option value="hindi">Hindi</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="evs">EVS</option>
+                    <option value="science">Science</option>
+                    <option value="social-science">Social Science</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="biology">Biology</option>
+                    <option value="accountancy">Accountancy</option>
+                    <option value="business-studies">Business Studies</option>
+                    <option value="economics">Economics</option>
+                    <option value="history">History</option>
+                    <option value="political-science">Political Science</option>
+                    <option value="geography">Geography</option>
+                    <option value="sociology">Sociology</option>
+                    <option value="psychology">Psychology</option>
+                    <option value="computer-science">Computer Science</option>
+                </select>
+            </label>
+            <label for="classFilter" class="filter-group">
+                <i class="fas fa-user-graduate" aria-hidden="true"></i>
+                <select id="classFilter" class="filter-select">
+                    <option value="all">All Classes</option>
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                </select>
+            </label>
+            <label for="streamFilter" class="filter-group">
+                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                <select id="streamFilter" class="filter-select">
+                    <option value="all">All Streams</option>
+                    <option value="science">Science</option>
+                    <option value="commerce">Commerce</option>
+                    <option value="arts">Arts</option>
+                </select>
+            </label>
+        </section>
+
+        <section class="books-list-section">
+            <div class="books-grid" id="booksGrid" aria-live="polite">
+                <!-- Books will be loaded dynamically -->
+            </div>
+        </section>
+        </section>
+
+        <section id="materialsTab" class="tab-panel">
+            <section class="books-actions" style="justify-content: flex-start; margin-top: 0;">
+                <div class="ebooks-badge"><i class="fas fa-user-graduate"></i> Only your class materials are shown</div>
+            </section>
+            <section class="books-list-section">
+                <div class="books-grid" id="materialsGrid" aria-live="polite">
+                    <!-- Materials will load here -->
+                </div>
+            </section>
+        </section>
+
+        <!-- Reading Modal -->
+        <div id="readingModal" class="reading-modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+            <div class="reading-modal-content">
+                <div class="reading-modal-header">
+                    <h2 id="bookTitle">Book Title</h2>
+                    <button type="button" class="close-reading" aria-label="Close reading modal">&times;</button>
+                </div>
+                <div class="reading-modal-body" id="readingContent">
+                    <!-- Book content will be displayed here -->
+                </div>
+                <div class="reading-modal-footer">
+                    <button type="button" class="btn-download close-reading"><i class="fas fa-times"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Learnified</h3>
+                <p>Making education fun and accessible for every village student in India.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Learnified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js?v=20260408-ebooks-fix"></script>
+    <script src="../js/ebook.js?v=20260408-ebooks-fix"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

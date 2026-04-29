@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified Admin</span>
+            </div>
+            <nav class="admin-nav">
+                <button class="admin-nav-btn active" data-section="adminOverview"><i class="fas fa-chart-pie"></i> Dashboard</button>
+                <button class="admin-nav-btn" data-section="analyticsSection"><i class="fas fa-chart-line"></i> Analytics</button>
+                <button class="admin-nav-btn" data-section="uploadSection"><i class="fas fa-upload"></i> Upload Material</button>
+                <button class="admin-nav-btn" data-section="studentsSection"><i class="fas fa-users"></i> Students</button>
+                <button class="admin-nav-btn" data-section="streakRiskSection"><i class="fas fa-fire"></i> Streak Risk</button>
+                <button class="admin-nav-btn" data-section="rewardsSection"><i class="fas fa-trophy"></i> Rewards</button>
+                <button id="adminLogoutBtn" class="admin-nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            <section class="welcome-banner">
+                <div class="welcome-text">
+                    <h1>Welcome, <span id="adminName">Admin</span> 👋</h1>
+                    <p>Manage students, learning materials, rewards and analytics.</p>
+                </div>
+            </section>
+
+            <section id="adminOverview" class="admin-section active">
+                <div class="stats-overview">
+                    <div class="stat-box"><i class="fas fa-user-graduate"></i><div class="stat-details"><h3 id="totalStudents">0</h3><p>Total Students</p></div></div>
+                    <div class="stat-box"><i class="fas fa-file-upload"></i><div class="stat-details"><h3 id="totalMaterials">0</h3><p>Materials Uploaded</p></div></div>
+                    <div class="stat-box"><i class="fas fa-chart-line"></i><div class="stat-details"><h3 id="avgScores">0</h3><p>Average Scores</p></div></div>
+                </div>
+            </section>
+
+            <section id="analyticsSection" class="admin-section">
+                <div class="panel-card">
+                    <h2><i class="fas fa-chart-line"></i> Analytics</h2>
+                    <p class="muted">Quick view of platform performance and learning activity.</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="panel-card">
+                        <h3 class="panel-title"><i class="fas fa-book-open"></i> Materials by Subject</h3>
+                        <canvas id="materialsBySubjectChart" height="140" aria-label="Materials by subject chart"></canvas>
+                        <div id="materialsBySubjectLegend" class="chart-legend" aria-live="polite"></div>
+                    </div>
+                    <div class="panel-card">
+                        <h3 class="panel-title"><i class="fas fa-users"></i> Students by Class</h3>
+                        <canvas id="studentsByGradeChart" height="140" aria-label="Students by class chart"></canvas>
+                    </div>
+                    <div class="panel-card">
+                        <h3 class="panel-title"><i class="fas fa-star"></i> Average Points by Class</h3>
+                        <canvas id="avgPointsByGradeChart" height="140" aria-label="Average points by class chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="uploadSection" class="admin-section">
+                <div class="panel-card">
+                    <h2><i class="fas fa-upload"></i> Upload Study Material</h2>
+                    <form id="uploadMaterialForm" class="admin-form">
+                        <input type="text" id="materialTitle" placeholder="Title" required>
+                        <select id="materialSubject" required>
+                            <option value="">Select Subject</option>
+                            <option value="math">Mathematics</option>
+                            <option value="english">English</option>
+                            <option value="hindi">Hindi</option>
+                            <option value="gk">General Knowledge</option>
+                            <option value="science">Science</option>
+                        </select>
+                        <select id="materialClass" required>
+                            <option value="">Select Class</option>
+                            <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+                            <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+                            <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+                            <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+                        </select>
+                        <textarea id="materialDescription" placeholder="Description"></textarea>
+                        <input type="file" id="materialFile" accept="application/pdf" required>
+                        <button type="submit" class="btn-auth">Upload PDF</button>
+                    </form>
+                </div>
+                <div class="panel-card">
+                    <h2>Uploaded Materials</h2>
+                    <div class="materials-grid" id="materialsGrid"></div>
+                </div>
+            </section>
+
+            <section id="studentsSection" class="admin-section">
+                <div class="panel-card">
+                    <h2><i class="fas fa-users"></i> Student Progress Tracking</h2>
+                    <div id="studentsTable" class="students-list"></div>
+                </div>
+            </section>
+
+            <section id="streakRiskSection" class="admin-section">
+                <div class="panel-card">
+                    <h2><i class="fas fa-fire"></i> Streak Risk Monitor</h2>
+                    <p class="muted">Track users likely to break their streak and trigger daily profile refresh.</p>
+                    <div class="streak-risk-controls">
+                        <label for="streakMinRisk">Min risk score</label>
+                        <input type="number" id="streakMinRisk" min="0" max="1" step="0.05" value="0.5">
+                        <button id="refreshStreakProfilesBtn" class="btn-auth">Refresh Profiles</button>
+                        <button id="loadStreakRiskBtn" class="btn-auth">Load At-Risk Users</button>
+                    </div>
+                    <div id="streakRiskMeta" class="muted" style="margin-top:0.6rem;"></div>
+                    <div id="streakRiskList" class="streak-risk-list"></div>
+                </div>
+            </section>
+
+            <section id="rewardsSection" class="admin-section">
+                <div class="panel-card">
+                    <h2><i class="fas fa-medal"></i> Assign Rewards</h2>
+                    <form id="rewardForm" class="admin-form">
+                        <select id="rewardStudent" required></select>
+                        <input type="text" id="rewardBadge" placeholder="Badge name (e.g. Star Performer)" required>
+                        <input type="number" id="rewardPoints" placeholder="Points" min="0" value="50">
+                        <input type="number" id="rewardStars" placeholder="Stars" min="1" max="5" value="3">
+                        <button type="submit" class="btn-auth">Assign Reward</button>
+                    </form>
+                </div>
+                <div class="panel-card">
+                    <h2><i class="fas fa-trophy"></i> Top Students Leaderboard</h2>
+                    <div id="leaderboardList" class="leaderboard-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+    <script src="../js/chatbot.js"></script>
+</body>
+</html>

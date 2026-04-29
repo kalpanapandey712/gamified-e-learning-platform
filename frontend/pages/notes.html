@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Maker - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/notes.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="lesson.html">Lessons</a>
+                <a href="notes.html" class="active">Notes</a>
+                <a href="ebooks.html">E-Books</a>
+                <a href="dictionary.html">Dictionary</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="notes-container">
+        <section class="notes-hero">
+            <div>
+                <h1><i class="fas fa-note-sticky"></i> Notes Maker</h1>
+                <p>Create and manage your study notes in one place.</p>
+            </div>
+            <div class="notes-badge">
+                <strong id="noteCount">0</strong>
+                <span>Total Notes</span>
+            </div>
+        </section>
+
+        <section class="notes-editor-card">
+            <label for="noteInput"><strong>Write a note</strong></label>
+            <textarea id="noteInput" rows="5" placeholder="Write your study note here..."></textarea>
+            <div class="notes-editor-actions">
+                <span class="notes-muted" id="noteHint">Tip: Keep notes short and clear.</span>
+                <button id="saveNoteBtn" class="btn-primary" type="button">
+                    <i class="fas fa-floppy-disk"></i> Save Note
+                </button>
+            </div>
+        </section>
+
+        <section class="notes-list-card">
+            <div class="notes-list-header">
+                <h2>Your Saved Notes</h2>
+                <input id="notesSearchInput" class="notes-search" type="text" placeholder="Search notes...">
+            </div>
+            <div id="notesList" class="notes-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Learnified</h3>
+                <p>Making education fun and accessible for every village student in India.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Learnified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/notes.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
+

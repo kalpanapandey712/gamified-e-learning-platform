@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="lesson.html">Lessons</a>
+                <a href="notes.html">Notes</a>
+                <a href="ebooks.html">E-Books</a>
+                <a href="dictionary.html">Dictionary</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h1>Welcome back, <span id="welcomeName">Student</span>! 🌟</h1>
+                <p>Keep learning and growing. You're doing great!</p>
+            </div>
+            <div class="streak-card">
+                <i class="fas fa-fire"></i>
+                <div class="streak-info">
+                    <span id="streakDays">0</span>
+                    <small>Day Streak</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-box">
+                <i class="fas fa-star"></i>
+                <div class="stat-details">
+                    <h3 id="totalPoints">0</h3>
+                    <p>Total Points</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-gamepad"></i>
+                <div class="stat-details">
+                    <h3 id="gamesPlayed">0</h3>
+                    <p>Games Played</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-details">
+                    <h3 id="highestScore">0</h3>
+                    <p>Highest Score</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-level-up-alt"></i>
+                <div class="stat-details">
+                    <h3 id="level">1</h3>
+                    <p>Level</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-calendar-check"></i>
+                <div class="stat-details">
+                    <h3 id="quizStreak">0</h3>
+                    <p>Quiz Streak</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-book-open"></i>
+                <div class="stat-details">
+                    <h3 id="learningXpTotal">0</h3>
+                    <p>Lesson XP</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Dashboard -->
+        <div class="advanced-dashboard-grid">
+            <div class="dashboard-card chart-card">
+                <h2><i class="fas fa-chart-column"></i> Progress Chart</h2>
+                <p class="card-subtitle">Math and English progress at a glance</p>
+                <div id="progressChart" class="simple-chart">
+                    <!-- Chart bars will be rendered by JavaScript -->
+                </div>
+            </div>
+
+            <div class="dashboard-card time-card">
+                <h2><i class="fas fa-clock"></i> Time Spent Learning</h2>
+                <p class="card-subtitle">Total learning time from your games</p>
+                <div class="time-value" id="totalLearningTime">0 mins</div>
+            </div>
+        </div>
+
+        <div class="dashboard-card game-scores-card">
+            <h2><i class="fas fa-list-check"></i> Previous Game Scores</h2>
+            <p class="card-subtitle">Your recent scores and best score</p>
+            <div id="previousScoresList" class="scores-list">
+                <p class="no-activities">No game scores yet. Start playing to see your progress.</p>
+            </div>
+        </div>
+
+        <div class="dashboard-card recommendations-card">
+            <h2><i class="fas fa-lightbulb"></i> Smart Recommendation</h2>
+            <p class="card-subtitle">What you should practice next</p>
+            <div id="recommendationText" class="recommendation-text">
+                Loading recommendation...
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <h2>Your Learning Progress</h2>
+            <div class="progress-cards">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Mathematics</h3>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="mathProgress" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percent" id="mathPercent">0%</span>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <i class="fas fa-language"></i>
+                        <h3>English</h3>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="englishProgress" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percent" id="englishPercent">0%</span>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <i class="fas fa-hindi"></i>
+                        <h3>Hindi</h3>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="hindiProgress" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percent" id="hindiPercent">0%</span>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>General Knowledge</h3>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="gkProgress" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percent" id="gkPercent">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badges Section -->
+        <div class="badges-section">
+            <h2>Your Achievements <i class="fas fa-medal"></i></h2>
+            <div class="badges-container" id="badgesContainer">
+                <!-- Badges will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list" id="activityList">
+                <!-- Recent activities will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Study Materials -->
+        <div class="materials-section">
+            <div class="materials-header">
+                <h2>Study Materials <i class="fas fa-file-pdf"></i></h2>
+                <a href="ebooks.html" class="materials-link">See all <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="materials-grid" id="studentMaterialsGrid" aria-live="polite">
+                <!-- Admin uploaded materials will load here -->
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <a href="games.html" class="action-card">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Play Games</span>
+                </a>
+                <a href="ebooks.html" class="action-card">
+                    <i class="fas fa-book"></i>
+                    <span>Read Books</span>
+                </a>
+                <a href="dictionary.html" class="action-card">
+                    <i class="fas fa-search"></i>
+                    <span>Dictionary</span>
+                </a>
+                <a href="#" class="action-card" id="dailyChallenge">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>Daily Challenge</span>
+                </a>
+                <a href="daily-quiz.html" class="action-card">
+                    <i class="fas fa-clipboard-question"></i>
+                    <span>Daily Quiz</span>
+                </a>
+                <a href="voice-practice.html" class="action-card">
+                    <i class="fas fa-microphone-lines"></i>
+                    <span>Voice Practice</span>
+                </a>
+                <a href="lesson.html" class="action-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Lessons</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Learnified</h3>
+                <p>Making education fun and accessible for every village student in India.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Learnified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

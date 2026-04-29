@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="notes.html">Notes</a>
+                <a href="ebooks.html">E-Books</a>
+                <a href="dictionary.html">Dictionary</a>
+                <a href="lesson.html" class="active">Lessons</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="lesson-container">
+        <section class="lesson-hero">
+            <div class="lesson-hero-content">
+                <h1>🎯 Duolingo-style Lessons</h1>
+                <p>Levels, XP, hearts, streaks, and instant feedback. Simple and fun.</p>
+            </div>
+
+            <div class="lesson-hero-stats" aria-label="Learning stats">
+                <div class="stat-card lesson-stat-card">
+                    <h3>🔥 Streak</h3>
+                    <div class="lesson-stat-value">
+                        <span id="lessonStreakValue">0</span>
+                        <span class="lesson-streak-fire">🔥</span>
+                    </div>
+                <p class="lesson-stat-sub" id="lessonStreakBonusText">5-day streak bonus</p>
+                </div>
+                <div class="stat-card lesson-stat-card">
+                    <h3>⭐ XP</h3>
+                    <div class="lesson-stat-value">
+                        <span id="lessonXpTotal">0</span>
+                    </div>
+                    <p class="lesson-stat-sub">Earn +10 XP per correct answer</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-layout">
+            <div class="lesson-left">
+                <div class="section-title">
+                    <h2>Levels</h2>
+                </div>
+                <div class="lesson-levels-grid" id="levelsGrid">
+                    <!-- Levels render here -->
+                </div>
+                <div class="lesson-note" id="lessonStatusText" aria-live="polite"></div>
+            </div>
+
+            <div class="lesson-right">
+                <div class="section-title">
+                    <h2>Lessons</h2>
+                </div>
+                <div class="lesson-lessons-grid" id="lessonsGrid">
+                    <!-- Lessons render here -->
+                </div>
+
+                <div class="lesson-game" id="lessonGame" style="display:none;">
+                    <div class="lesson-game-top">
+                        <div class="lesson-hearts">
+                            <span class="hearts-label">Hearts</span>
+                            <span class="hearts-value" id="lessonHeartsValue">❤️❤️❤️</span>
+                        </div>
+                        <div class="lesson-game-xp">
+                            <span class="hearts-label">Lesson XP</span>
+                            <span class="hearts-value" id="lessonXpValue">0 XP</span>
+                        </div>
+                        <button id="lessonRestartBtn" class="btn-secondary lesson-small-btn" type="button">Restart</button>
+                    </div>
+
+                    <div class="lesson-progress-wrap">
+                        <div class="lesson-progress-meta">
+                            <span id="lessonProgressText">Question 0 / 0</span>
+                            <span id="lessonAttemptText">In progress</span>
+                        </div>
+                        <div class="lesson-progress-track">
+                            <div id="lessonProgressBar" class="lesson-progress-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-question-card" id="lessonQuestionCard" aria-live="polite">
+                        <!-- Question renders here -->
+                    </div>
+
+                    <div class="lesson-feedback" id="lessonFeedback" aria-live="polite"></div>
+
+                    <div class="lesson-actions">
+                        <button id="lessonSubmitBtn" class="btn-primary" type="button" disabled>
+                            Submit Answer
+                        </button>
+                        <button id="lessonNextBtn" class="btn-secondary" type="button" style="display:none;">
+                            Next Question
+                        </button>
+                    </div>
+
+                    <div class="lesson-summary" id="lessonSummary" style="display:none;">
+                        <!-- Summary renders here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Learnified</h3>
+                <p>Making education fun and accessible for every village student in India.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Learnified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js?v=20260409-lesson-fix"></script>
+    <script src="../js/main.js?v=20260409-lesson-fix"></script>
+    <script src="../js/lesson.js?v=20260409-lesson-fix"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
+

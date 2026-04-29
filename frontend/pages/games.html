@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - Learnified</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar ebooks-navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learnified</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html" class="active">Games</a>
+                <a href="lesson.html">Lessons</a>
+                <a href="notes.html">Notes</a>
+                <a href="ebooks.html">E-Books</a>
+                <a href="dictionary.html">Dictionary</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <span id="userName" class="user-name"></span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="games-container">
+        <section class="games-hero">
+            <div class="games-header">
+                <h1>Play Smart Learning Games</h1>
+                <p>Practice concepts, improve speed, and track your progress with interactive challenges.</p>
+            </div>
+            <div class="games-meta">
+                <span class="games-badge"><i class="fas fa-gamepad"></i> Skill Based</span>
+                <span class="games-badge"><i class="fas fa-bolt"></i> Instant Scores</span>
+            </div>
+        </section>
+
+        <section class="score-display">
+            <div class="score-card">
+                <i class="fas fa-star"></i>
+                <span>Total Points: <strong id="totalPointsDisplay">0</strong></span>
+            </div>
+        </section>
+
+        <!-- Game Categories -->
+        <section class="game-categories">
+            <button class="category-btn active" data-category="all">All Games</button>
+            <button class="category-btn" data-category="math">🧮 Math Games</button>
+            <button class="category-btn" data-category="english">📖 English Games</button>
+            <button class="category-btn" data-category="hindi">🇮🇳 Hindi Games</button>
+            <button class="category-btn" data-category="puzzle">🧩 Puzzle Games</button>
+        </section>
+
+        <!-- Games Grid -->
+        <section class="games-grid" id="gamesGrid">
+            <!-- Math Game 1 -->
+            <div class="game-card" data-category="math">
+                <div class="game-card-inner">
+                    <div class="game-icon">🧮</div>
+                    <h3>Quick Math Challenge</h3>
+                    <p>Solve addition, subtraction, and multiplication problems fast!</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 100 pts</span>
+                        <span><i class="fas fa-clock"></i> 60 sec</span>
+                    </div>
+                    <button class="btn-play-game" onclick="openGameModal('mathGame')">Play Now</button>
+                </div>
+            </div>
+
+            <!-- English Game 1 -->
+            <div class="game-card" data-category="english">
+                <div class="game-card-inner">
+                    <div class="game-icon">📖</div>
+                    <h3>Word Builder</h3>
+                    <p>Create words from given letters and improve vocabulary!</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 80 pts</span>
+                        <span><i class="fas fa-clock"></i> 90 sec</span>
+                    </div>
+                    <button class="btn-play-game" onclick="openGameModal('wordGame')">Play Now</button>
+                </div>
+            </div>
+
+            <div class="game-card" data-category="english">
+                <div class="game-card-inner">
+                    <div class="game-icon">✍️</div>
+                    <h3>Grammar Improvement Game</h3>
+                    <p>Play dynamic grammar rounds with levels, timer, and instant feedback.</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> Dynamic score</span>
+                        <span><i class="fas fa-clock"></i> Level timers</span>
+                    </div>
+                    <button class="btn-play-game" onclick="openGameModal('grammarGame')">Play Now</button>
+                </div>
+            </div>
+
+            <div class="game-card" data-category="english">
+                <div class="game-card-inner">
+                    <div class="game-icon">🎯</div>
+                    <h3>Duolingo-Style Lessons</h3>
+                    <p>Progress level by level, earn XP, keep streaks, and unlock rewards.</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> +10 XP / correct</span>
+                        <span><i class="fas fa-heart"></i> 3 hearts</span>
+                    </div>
+                    <a class="btn-play-game" href="lesson.html">Start Lessons</a>
+                </div>
+            </div>
+
+            <!-- Hindi Game 1 -->
+            <div class="game-card" data-category="hindi">
+                <div class="game-card-inner">
+                    <div class="game-icon">🇮🇳</div>
+                    <h3>Hindi Shabd Gyan</h3>
+                    <p>Match Hindi words with their meanings!</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 90 pts</span>
+                        <span><i class="fas fa-clock"></i> 75 sec</span>
+                    </div>
+                    <button class="btn-play-game" onclick="openGameModal('hindiGame')">Play Now</button>
+                </div>
+            </div>
+
+            <!-- Puzzle Game -->
+            <div class="game-card" data-category="puzzle">
+                <div class="game-card-inner">
+                    <div class="game-icon">🧩</div>
+                    <h3>Memory Match</h3>
+                    <p>Test your memory by matching pairs!</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 70 pts</span>
+                        <span><i class="fas fa-clock"></i> No timer</span>
+                    </div>
+                    <button class="btn-play-game" onclick="openGameModal('memoryGame')">Play Now</button>
+                </div>
+            </div>
+
+            <!-- Four Pictures One Word -->
+            <div class="game-card" data-category="puzzle">
+                <div class="game-card-inner">
+                    <div class="game-icon">🖼️</div>
+                    <h3>Four Pictures One Word</h3>
+                    <p>Guess the word from four pictures!</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 120 pts</span>
+                        <span><i class="fas fa-clock"></i> 60 sec</span>
+                    </div>
+                    <button class="btn-play-game" onclick="openGameModal('puzzleGame')">Play Now</button>
+                </div>
+            </div>
+
+            <!-- Spelling Bee -->
+            <div class="game-card" data-category="english">
+                <div class="game-card-inner">
+                    <div class="game-icon">🐝</div>
+                    <h3>Spelling Bee</h3>
+                    <p>Correct the spelling of given words!</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 100 pts</span>
+                        <span><i class="fas fa-clock"></i> 60 sec</span>
+                    </div>
+                    <button class="btn-play-game" onclick="openGameModal('spellingGame')">Play Now</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section class="leaderboard-section">
+            <h2>🏆 Weekly Leaderboard</h2>
+            <div class="leaderboard-container" id="leaderboardContainer">
+                <!-- Leaderboard will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Game Modal -->
+    <div id="gameModal" class="game-modal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2 id="gameTitle">Game</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="game-modal-body" id="gameModalBody">
+                <!-- Game content will be loaded here -->
+            </div>
+            <div id="feedback" class="game-feedback" aria-live="polite" style="display:none;"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Learnified</h3>
+                <p>Making education fun and accessible for every village student in India.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Learnified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/games.js"></script>
+    <script src="../js/mathGame.js"></script>
+    <script src="../js/wordGame.js"></script>
+    <script src="../js/hindiGame.js"></script>
+    <script src="../js/memoryGame.js"></script>
+    <script src="../js/puzzleGame.js"></script>
+    <script src="../js/spellingGame.js"></script>
+    <script src="../js/grammarGame.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
